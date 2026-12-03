@@ -42,7 +42,7 @@ SLGPIO_FLASH := $(ROOT)/silicon_labs/flash/hal_port_silabs_slgpio_flash.c
 
 TESTS := silabs_gpio silabs_uart silabs_i2c silabs_spi silabs_adc silabs_timer silabs_pwm silabs_flash \
          silabs_slgpio_gpio silabs_slgpio_uart silabs_slgpio_i2c silabs_slgpio_spi silabs_slgpio_adc \
-         silabs_slgpio_timer silabs_slgpio_pwm silabs_slgpio_flash
+         silabs_slgpio_timer silabs_slgpio_pwm silabs_slgpio_flash \n         silabs_ble
 
 .PHONY: all clean report $(TESTS)
 
@@ -86,6 +86,10 @@ silabs_slgpio_pwm: $(BUILD)
 	$(CC) $(CFLAGS) -DTARGET_SILABS_SLGPIO $(INC) $(SLGPIO_INC) test_silabs_slgpio_pwm.c $(SLGPIO_FAKE) $(CLASSIC_FAKE) $(SLGPIO_PWM) $(UNITY) -o $(BUILD)/test_$@
 silabs_slgpio_flash: $(BUILD)
 	$(CC) $(CFLAGS) -DTARGET_SILABS_SLGPIO $(INC) $(CLASSIC_INC) test_silabs_slgpio_flash.c $(CLASSIC_FAKE) $(SLGPIO_FLASH) $(UNITY) -o $(BUILD)/test_$@
+
+# --- BLE (shared contract tests from ble_contract/) ---
+silabs_ble: $(BUILD)
+	$(CC) $(CFLAGS) -DTARGET_SILABS_SLGPIO -DHF_ENABLE_BLE=1 -DHF_BLE_UNIT_TEST $(INC) -Ifakes/silabs_bt -I$(ROOT)/ble_contract $(ROOT)/ble_contract/test_ble_contract.c fakes/silabs_bt/fake_silabs_bt.c $(ROOT)/silicon_labs/ble/hal_port_ble.c $(UNITY) -o $(BUILD)/test_$@
 
 clean:
 	rm -rf $(BUILD)

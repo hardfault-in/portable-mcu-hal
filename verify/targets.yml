@@ -8,10 +8,10 @@
 targets:
   efr32:
     enabled: true
-    # Physical kit on the bench: xG24 10 dBm Pro Kit (PK6009A) = BRD4187C radio
-    # board on a BRD4002A mainboard (read from the J-Link with `commander
-    # adapter probe`). Replaces the BRD2601B assumed earlier.
-    board: BRD4187C
+    # Physical kit on the bench: xG24 10 dBm Pro Kit (PK6009A) = BRD4186C radio
+    # board on a BRD4002A mainboard (`commander adapter probe`). BRD4187C is the
+    # 20 dBm board: building for it makes the radio assert on this part.
+    board: BRD4186C
     part: EFR32MG24B210F1536IM48
     # Current sl_gpio/sl_i2c driver, NOT classic emlib (TARGET_SILABS).
     target_macro: TARGET_SILABS_SLGPIO
@@ -56,3 +56,11 @@ targets:
         description: >
           Same app with only the LED calls replaced by hf_gpio_*.
           Must log exactly what gpio_baseline logs.
+      - name: ble_smoke
+        dir: tests/efr32/ble_smoke
+        base_project: app/common/example/blink_baremetal/blink_baremetal.slcp
+        components: [iostream_rtt, iostream_retarget_stdio, bluetooth_stack, bluetooth_feature_dynamic_gattdb, bluetooth_feature_gatt_server, bluetooth_feature_legacy_advertiser, bluetooth_feature_connection_role_peripheral, bluetooth_feature_system]
+        wrapper_sources: [silicon_labs/ble/hal_port_ble.c]
+        defines: [HF_ENABLE_BLE=1]
+        description: >
+          BLE peripheral through hal_ble_wrapper.h. Needs a central to drive it.

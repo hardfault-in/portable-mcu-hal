@@ -215,3 +215,8 @@ All of these must hold:
   of the test list. Host toolchain and BLE stimulus are out of scope for now.
 - Added `hf_ble_state()`; maintainer approved the tests and asked for a commit without
   a verify PASS (one-off; `ship.sh` does not exist). Branch `ble-layer`, not pushed.
+- Stage 3: EFR32 adapter and `ble_smoke` build against SDK 2025.6.3 (uncommitted);
+  not flashed, tests not run. Awaiting [VERIFY].
+- Flashed over local J-Link; manual `bleak` smoke run reached `[DONE]`. Board is
+  BRD4186C (targets.yml fixed). No `expected.log`/verify PASS; unit tests not run.
+- Maintainer confirmed a phone check and asked to commit Stage 3 without a verify PASS.
