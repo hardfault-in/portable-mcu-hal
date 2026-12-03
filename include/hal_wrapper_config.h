@@ -26,4 +26,10 @@
 #define HF_ENABLE_PWM    1
 #define HF_ENABLE_FLASH  1
 
+/* BLE (hal_ble_wrapper.h). Off until an adapter exists; overridable
+ * from the command line (-DHF_ENABLE_BLE=1). */
+#ifndef HF_ENABLE_BLE
+#define HF_ENABLE_BLE    0
+#endif
+
 #endif /* MCU_HAL_WRAPPER_CONFIG_H */

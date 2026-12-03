@@ -206,3 +206,12 @@ All of these must hold:
 ## Phase 5 — Make it repeatable
 - `CLAUDE.md`: SDK paths and tags, env vars, the exact commands, these hard rules, the definition of PASS, and how to add a new vendor and a new peripheral test.
 - Done when: a fresh Claude Code session can run edit → verify → ship from `CLAUDE.md` alone.
+
+## BLE layer session log
+
+- Plan: `ble_Development_plan.md`; decisions: `docs/ble/DECISIONS.md`. Stage 0 done
+  (nRF52 uses nRF Connect SDK/Zephyr); Stage 1 API frozen in `include/hal_ble_wrapper.h`.
+- Stage 2: contract tests written in `ble_contract/`, never run; awaiting [VERIFY]
+  of the test list. Host toolchain and BLE stimulus are out of scope for now.
+- Added `hf_ble_state()`; maintainer approved the tests and asked for a commit without
+  a verify PASS (one-off; `ship.sh` does not exist). Branch `ble-layer`, not pushed.
