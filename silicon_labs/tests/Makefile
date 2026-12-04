@@ -42,7 +42,8 @@ SLGPIO_FLASH := $(ROOT)/silicon_labs/flash/hal_port_silabs_slgpio_flash.c
 
 TESTS := silabs_gpio silabs_uart silabs_i2c silabs_spi silabs_adc silabs_timer silabs_pwm silabs_flash \
          silabs_slgpio_gpio silabs_slgpio_uart silabs_slgpio_i2c silabs_slgpio_spi silabs_slgpio_adc \
-         silabs_slgpio_timer silabs_slgpio_pwm silabs_slgpio_flash \n         silabs_ble
+         silabs_slgpio_timer silabs_slgpio_pwm silabs_slgpio_flash \
+         silabs_ble
 
 .PHONY: all clean report $(TESTS)
 

@@ -117,7 +117,12 @@ void hf_ble_poll(void);
 bool hf_ble_connected(void);
 
 /* Where the BLE layer is now. Never blocks; safe at any time. FAILED also
- * covers advertising failing to restart after a disconnect. */
+ * covers advertising failing to restart after a disconnect.
+ *
+ * Inside the disconnected callback the state is never CONNECTED, but what
+ * it is depends on the vendor: ADVERTISING if advertising has already
+ * restarted (EFR32, STM32WB55), STARTING if the restart is still pending
+ * (nRF52), or FAILED. Do not rely on a particular one there. */
 hf_ble_state_t hf_ble_state(void);
 
 /* Set the value a central reads from characteristic `char_index` (empty

@@ -1,7 +1,9 @@
 # nRF52 BLE adapter (`hal_port_ble.c`)
 
 Status: builds with nRF Connect SDK 3.4.3 for `nrf52840dk/nrf52840`.
-**Never run on hardware. Contract tests not yet run.**
+**Never run on nRF52 hardware.**
+Contract tests: 30/30 pass against the fake stack, run on an EFR32MG24 with
+`ble_contract/on_target/run.sh` (adapter logic only, no real stack).
 
 Unlike the rest of this library, BLE on nRF52 needs the Zephyr kernel
 (nRF Connect SDK). The legacy nRF5 SDK is not supported.

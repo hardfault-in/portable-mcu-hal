@@ -24,7 +24,7 @@ TIMER := $(ROOT)/stm/timer/hal_port_stm32_timer.c
 PWM   := $(ROOT)/stm/pwm/hal_port_stm32_pwm.c
 FLASH := $(ROOT)/stm/flash/hal_port_stm32_flash.c
 
-TESTS := gpio uart i2c spi adc timer pwm flash
+TESTS := gpio uart i2c spi adc timer pwm flash ble
 
 .PHONY: all clean report $(TESTS)
 
@@ -52,6 +52,10 @@ flash: $(BUILD)
 
 clean:
 	rm -rf $(BUILD)
+
+# --- BLE, STM32WB55 (shared contract tests from ble_contract/) ---
+ble: $(BUILD)
+	$(CC) -std=c99 -Wall -Wextra -g -DTARGET_STM32WB55 -DHF_ENABLE_BLE=1 -DHF_BLE_UNIT_TEST -I$(ROOT)/include -I$(ROOT)/unity -Ifakes/ble -I$(ROOT)/ble_contract -I$(ROOT)/stm/ble $(ROOT)/ble_contract/test_ble_contract.c fakes/ble/fake_stm32wb_ble.c $(ROOT)/stm/ble/hal_port_ble.c $(UNITY) -o $(BUILD)/test_$@
 
 report: all
 	@total_fail=0; \

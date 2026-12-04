@@ -2,7 +2,8 @@
 
 Status: manual BLE smoke run passed on BRD4186C (Simplicity SDK 2025.6.3,
 Windows PC + `bleak` 1.1.1 as central). Not a `verify.sh` PASS.
-**Contract tests not yet run.**
+Contract tests: 30/30 pass against the fake stack, run on an EFR32MG24 with
+`ble_contract/on_target/run.sh` (adapter logic only, no real stack).
 
 ## Project requirements
 - Define the Silicon Labs target macro and `HF_ENABLE_BLE=1`.

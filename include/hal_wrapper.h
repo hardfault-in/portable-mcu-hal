@@ -25,8 +25,8 @@ extern "C" {
 /* ------------------------------------------------------------------ */
 #if !defined(TARGET_STM32) && !defined(TARGET_NRF52) && \
     !defined(TARGET_SILABS) && !defined(TARGET_SILABS_SLGPIO) && \
-    !defined(TARGET_TI_MSPM0)
-#error "Define exactly one of TARGET_STM32 / TARGET_NRF52 / TARGET_SILABS / TARGET_SILABS_SLGPIO / TARGET_TI_MSPM0 in your IDE's preprocessor settings."
+    !defined(TARGET_TI_MSPM0) && !defined(TARGET_STM32WB55)
+#error "Define exactly one of TARGET_STM32 / TARGET_STM32WB55 / TARGET_NRF52 / TARGET_SILABS / TARGET_SILABS_SLGPIO / TARGET_TI_MSPM0 in your IDE's preprocessor settings."
 #endif
 
 /* ------------------------------------------------------------------ */

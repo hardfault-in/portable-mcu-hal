@@ -223,3 +223,11 @@ All of these must hold:
 
 - Stage 4: nRF52 adapter (nRF Connect SDK v3.4.3 at C:\ncs) and `tests/nrf52/ble_smoke`
   build; no board, so never run. Uncommitted. Awaiting [VERIFY].
+- Stage 5 started: STM32CubeWB v1.25.0 cloned to C:\ST\STM32CubeWB; read BLE_p2pServer.
+  Chosen: the project owns chip/CPU2 start-up; `TARGET_STM32WB55` added.
+- Stage 5: STM32WB55 adapter (`stm/ble/`) and `tests/stm32wb/ble_smoke` build and link;
+  no board, never run. Fixed a Stage 3 typo that broke `silicon_labs/tests/Makefile`.
+  Uncommitted. Awaiting [VERIFY].
+- Contract tests now run on the EFR32 board (`ble_contract/on_target/run.sh <id>`, fakes
+  only): 30/30 for all three adapters. Header comment now allows vendor-dependent state in
+  the disconnect callback. Maintainer asked to commit Stage 5 without a verify PASS.
