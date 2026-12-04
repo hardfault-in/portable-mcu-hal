@@ -24,7 +24,7 @@ TIMER := $(ROOT)/nrf/timer/hal_port_nrf52_timer.c
 PWM   := $(ROOT)/nrf/pwm/hal_port_nrf52_pwm.c
 FLASH := $(ROOT)/nrf/flash/hal_port_nrf52_flash.c
 
-TESTS := gpio uart i2c spi adc timer pwm flash
+TESTS := gpio uart i2c spi adc timer pwm flash ble
 
 .PHONY: all clean report $(TESTS)
 
@@ -49,6 +49,10 @@ pwm: $(BUILD)
 	$(CC) $(CFLAGS) $(INC) test_pwm.c $(FAKE) $(PWM) $(UNITY) -o $(BUILD)/test_$@
 flash: $(BUILD)
 	$(CC) $(CFLAGS) $(INC) test_flash.c $(FAKE) $(FLASH) $(UNITY) -o $(BUILD)/test_$@
+
+# BLE: shared contract tests from ble_contract/ against a fake Zephyr host.
+ble: $(BUILD)
+	$(CC) -std=gnu11 -Wall -Wextra -g -DTARGET_NRF52 -DHF_ENABLE_BLE=1 -DHF_BLE_UNIT_TEST -I$(ROOT)/include -I$(ROOT)/unity -I$(ROOT)/ble_contract -Ifakes/ble $(ROOT)/ble_contract/test_ble_contract.c fakes/ble/fake_nrf_ble.c $(ROOT)/nrf/ble/hal_port_ble.c $(UNITY) -o $(BUILD)/test_$@
 
 clean:
 	rm -rf $(BUILD)

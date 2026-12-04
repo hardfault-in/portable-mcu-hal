@@ -220,3 +220,6 @@ All of these must hold:
 - Flashed over local J-Link; manual `bleak` smoke run reached `[DONE]`. Board is
   BRD4186C (targets.yml fixed). No `expected.log`/verify PASS; unit tests not run.
 - Maintainer confirmed a phone check and asked to commit Stage 3 without a verify PASS.
+
+- Stage 4: nRF52 adapter (nRF Connect SDK v3.4.3 at C:\ncs) and `tests/nrf52/ble_smoke`
+  build; no board, so never run. Uncommitted. Awaiting [VERIFY].
